@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PUBLISHER_KN}} — {{PUBLISHER_EN}} | {{TAGLINE_EN}}</title>
+  <meta name="description" content="{{HERO_INTRO_EN}}" />
+  <meta property="og:title" content="{{PUBLISHER_KN}} — {{PUBLISHER_EN}}" />
+  <meta property="og:description" content="{{HERO_INTRO_EN}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/books/08-tomato-fish.jpg" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog">ಪುಸ್ತಕ ಪಟ್ಟಿಗೆ ಹೋಗಿ / Skip to catalog</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top" aria-label="{{PUBLISHER_KN}} — {{PUBLISHER_EN}}">
+        <img class="brand__logo" src="images/logo.jpg" alt="{{PUBLISHER_KN}} logo" width="44" height="60" />
+        <div class="brand__text">
+          <span class="brand__kn">{{PUBLISHER_KN}}</span>
+          <span class="brand__en en-text">{{PUBLISHER_EN}}</span>
+        </div>
+      </a>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#catalog">ಪುಸ್ತಕಗಳು <span class="en-text">/ Books</span></a>
+        <a href="#collection-shabdarahita">ಶಬ್ದರಹಿತ <span class="en-text">/ Wordless</span></a>
+        <a href="#collection-makkale-rachisida">ಮಕ್ಕಳ ರಚನೆ <span class="en-text">/ By Children</span></a>
+        <a href="#about">ನಮ್ಮ ಬಗ್ಗೆ <span class="en-text">/ About</span></a>
+        <a href="#contact">ಸಂಪರ್ಕ <span class="en-text">/ Contact</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-pressed="false"
+          title="Switch between Kannada + English and Kannada only"
+        >
+          <span class="lang-toggle__label">ಕನ್ನಡ + EN</span>
+        </button>
+
+        <button
+          type="button"
+          class="bag-trigger"
+          id="bag-trigger"
+          aria-controls="bag-drawer"
+          aria-expanded="false"
+        >
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7a3 3 0 0 1 6 0" />
+          </svg>
+          <span>ಪುಸ್ತಕ ಚೀಲ <span class="en-text">/ Bag</span></span>
+          <span class="bag-trigger__count" id="bag-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Quiet Art-First Hero -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            ಸ್ವತಂತ್ರ ಕನ್ನಡ ಚಿತ್ರಪುಸ್ತಕ ಪ್ರಕಾಶನ
+            <span class="en-text"> · Independent Kannada Art-Book Press</span>
+          </p>
+          <h1 class="hero__title">{{HERO_TITLE_KN}}</h1>
+          <p class="hero__subtitle en-text">{{HERO_TITLE_EN}}</p>
+          <p class="hero__intro">{{HERO_INTRO_KN}}</p>
+          <p class="hero__intro-en en-text">{{HERO_INTRO_EN}}</p>
+
+          <div class="hero__cta-row">
+            <a href="#catalog" class="btn-primary">
+              ಪುಸ್ತಕಗಳನ್ನು ನೋಡಿ <span class="en-text">· Browse {{TOTAL_BOOKS}} Books</span>
+            </a>
+            <button type="button" class="btn-outline" id="add-full-set-hero">
+              ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ ({{TOTAL_BOOKS}}) <span class="en-text">· Full Library Set ({{TOTAL_PRICE}})</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero__gallery" aria-label="Curated showcase of book covers">
+          <div class="hero-mosaic">
+            {{HERO_MOSAIC_HTML}}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exhibition Filter & Search Bar -->
+    <section class="catalog-shell" id="catalog">
+      <div class="filter-bar">
+        <div class="container filter-bar__inner">
+          <div class="filter-tabs" role="tablist" aria-label="Filter by book collection">
+            <button type="button" class="filter-tab is-active" data-filter-collection="all" role="tab" aria-selected="true">
+              ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು <span class="en-text">All</span>
+              <span class="filter-tab__count">{{TOTAL_BOOKS}}</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter-collection="chitra-pustaka" role="tab" aria-selected="false">
+              ಚಿತ್ರಪುಸ್ತಕಗಳು <span class="en-text">Picture Books</span>
+              <span class="filter-tab__count">{{COUNT_CHITRA}}</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter-collection="shabdarahita" role="tab" aria-selected="false">
+              ಶಬ್ದರಹಿತ <span class="en-text">Wordless</span>
+              <span class="filter-tab__count">{{COUNT_SHABDARAHITA}}</span>
+            </button>
+            <button type="button" class="filter-tab" data-filter-collection="makkale-rachisida" role="tab" aria-selected="false">
+              ಮಕ್ಕಳೇ ರಚಿಸಿದ <span class="en-text">By Children</span>
+              <span class="filter-tab__count">{{COUNT_MAKKALE}}</span>
+            </button>
+          </div>
+
+          <div class="filter-controls">
+            <div class="medium-pills" aria-label="Filter by art medium">
+              <button type="button" class="medium-pill is-active" data-filter-medium="all">
+                ಎಲ್ಲಾ ಕಲಾಶೈಲಿ <span class="en-text">/ All Media</span>
+              </button>
+              <button type="button" class="medium-pill" data-filter-medium="watercolor">
+                ಜಲವರ್ಣ <span class="en-text">/ Watercolor</span>
+              </button>
+              <button type="button" class="medium-pill" data-filter-medium="warli">
+                ವಾರ್ಲಿ <span class="en-text">/ Warli</span>
+              </button>
+              <button type="button" class="medium-pill" data-filter-medium="collage">
+                ಕೊಲಾಜ್ <span class="en-text">/ Collage</span>
+              </button>
+              <button type="button" class="medium-pill" data-filter-medium="textile">
+                ಬಟ್ಟೆ-ಕಸೂತಿ <span class="en-text">/ Stitch</span>
+              </button>
+              <button type="button" class="medium-pill" data-filter-medium="drawing">
+                ರೇಖಾಚಿತ್ರ <span class="en-text">/ Drawing</span>
+              </button>
+              <button type="button" class="medium-pill" data-filter-medium="accordion">
+                ಅಕಾರ್ಡಿಯನ್ <span class="en-text">/ Accordion</span>
+              </button>
+            </div>
+
+            <label class="search-box">
+              <span class="sr-only">ಪುಸ್ತಕ ಹುಡುಕಿ / Search books</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="catalog-search"
+                placeholder="ಶೀರ್ಷಿಕೆ, ಲೇಖಕರು ಹುಡುಕಿ / Search title or artist..."
+                autocomplete="off"
+              />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status strip when filtering -->
+      <div class="container catalog-status" id="catalog-status" hidden>
+        <p id="catalog-status-text"></p>
+        <button type="button" class="btn-link" id="reset-filters">ಎಲ್ಲವನ್ನೂ ತೋರಿಸಿ / Reset filters</button>
+      </div>
+
+      <!-- Book Collections Gallery -->
+      <div class="container catalog-sections" id="catalog-sections">
+        {{CATALOG_SECTIONS_HTML}}
+      </div>
+
+      <!-- Empty Search State -->
+      <div class="container empty-state" id="empty-state" hidden>
+        <p class="empty-state__kn">ಕ್ಷಮಿಸಿ, ಈ ಹುಡುಕಾಟಕ್ಕೆ ಯಾವುದೇ ಪುಸ್ತಕ ಸಿಗಲಿಲ್ಲ.</p>
+        <p class="empty-state__en en-text">No books matched your current filter or search term.</p>
+        <button type="button" class="btn-outline" id="empty-reset">ಎಲ್ಲಾ ಪುಸ್ತಕಗಳನ್ನು ತೋರಿಸಿ / Show All Books</button>
+      </div>
+    </section>
+
+    <!-- About the Press -->
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-brand-card">
+          <div class="about-logo-frame">
+            <img src="images/logo.jpg" alt="{{PUBLISHER_KN}}" width="240" height="332" loading="lazy" />
+          </div>
+          <p class="about-brand-caption">
+            {{TAGLINE_KN}}
+            <span class="en-text"><br />{{TAGLINE_EN}}</span>
+          </p>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">ಪ್ರಕಾಶನ ಪರಿಚಯ <span class="en-text">· About the Publisher</span></p>
+          <h2 class="about-copy__title">{{ABOUT_TITLE_KN}}</h2>
+          <p class="about-copy__subtitle en-text">{{ABOUT_TITLE_EN}}</p>
+          <div class="about-copy__prose">
+            {{ABOUT_PARAGRAPHS_KN}}
+            {{ABOUT_PARAGRAPHS_EN}}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Contact & Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h2 class="footer-col__title">{{PUBLISHER_KN}} <span class="en-text">· {{PUBLISHER_EN}}</span></h2>
+        <p class="footer-note">{{PAYMENT_NOTE_KN}}</p>
+        <p class="footer-note en-text">{{PAYMENT_NOTE_EN}}</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__heading">ನೇರ ಸಂಪರ್ಕ <span class="en-text">/ Direct Contact</span></h3>
+        <ul class="contact-list">
+          <li>
+            <span>ದೂರವಾಣಿ <span class="en-text">/ Mobile</span>:</span>
+            <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a>
+          </li>
+          <li>
+            <span>WhatsApp:</span>
+            <a href="https://wa.me/{{WHATSAPP_NUMBER}}" target="_blank" rel="noopener noreferrer">{{WHATSAPP_DISPLAY}}</a>
+          </li>
+          <li>
+            <span>Instagram:</span>
+            <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer">@{{INSTAGRAM_HANDLE}}</a>
+          </li>
+          <li>
+            <span>ಸ್ಥಳ <span class="en-text">/ Location</span>:</span>
+            <span>{{LOCATION_KN}} <span class="en-text">· {{LOCATION_EN}}</span></span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__heading">ಶಾಲೆ ಮತ್ತು ಗ್ರಂಥಾಲಯಗಳಿಗೆ <span class="en-text">/ For Schools &amp; Libraries</span></h3>
+        <p class="footer-note">
+          ಶಾಲೆಗಳು, ಗ್ರಂಥಾಲಯಗಳು ಮತ್ತು ಮಕ್ಕಳ ಕಾರ್ಯಾಗಾರಗಳಿಗಾಗಿ ಸಂಪೂರ್ಣ ಪುಸ್ತಕ ಸಂಗ್ರಹಗಳನ್ನು ಪಡೆಯಲು WhatsApp ಮೂಲಕ ಸಂಪರ್ಕಿಸಿ.
+        </p>
+        <p class="footer-note en-text">
+          Looking to curate a school reading corner or library set? Add the full 27-book collection to your Book Bag to inquire directly.
+        </p>
+        <button type="button" class="btn-outline" id="add-full-set-footer">
+          ಸಂಪೂರ್ಣ ಸಂಗ್ರಹ ಸೇರಿಸಿ <span class="en-text">· Add All {{TOTAL_BOOKS}} Books</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© {{PUBLISHER_KN}} ({{PUBLISHER_EN}}). All book cover artworks belong to their respective creators.</p>
+      <a href="#top">ಮೇಲಕ್ಕೆ ಹೋಗಿ ↑ <span class="en-text">Back to top</span></a>
+    </div>
+  </footer>
+
+  <!-- Artwork Lightbox & Book Reader Modal -->
+  <div class="modal-backdrop" id="book-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close book details">✕</button>
+
+      <div class="modal-layout">
+        <div class="modal-artwork-pane">
+          <div class="modal-artwork-stage" id="modal-artwork-stage">
+            <img id="modal-cover" src="" alt="" />
+          </div>
+          <div class="modal-artwork-bar">
+            <button type="button" class="btn-ghost-sm" id="modal-zoom-btn">
+              🔍 ಹತ್ತಿರದಿಂದ ನೋಡಿ <span class="en-text">/ Zoom Artwork</span>
+            </button>
+            <div class="modal-nav-arrows">
+              <button type="button" class="btn-ghost-sm" id="modal-prev" aria-label="Previous book">← ಹಿಂದಿನದು</button>
+              <button type="button" class="btn-ghost-sm" id="modal-next" aria-label="Next book">ಮುಂದಿನದು →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-details-pane">
+          <div class="modal-meta-top">
+            <span class="book-card__collection-tag" id="modal-collection"></span>
+            <span class="modal-catalog-num" id="modal-catalog-num"></span>
+          </div>
+
+          <h2 class="modal-title" id="modal-title"></h2>
+          <p class="modal-title-en en-text" id="modal-title-en"></p>
+          <p class="modal-author" id="modal-author"></p>
+
+          <div class="modal-prose" id="modal-description"></div>
+          <p class="modal-summary-en en-text" id="modal-summary-en"></p>
+
+          <dl class="modal-specs">
+            <div>
+              <dt>ಕಲಾಶೈಲಿ <span class="en-text">/ Medium</span></dt>
+              <dd id="modal-art-style"></dd>
+            </div>
+            <div>
+              <dt>ಗಾತ್ರ <span class="en-text">/ Format Size</span></dt>
+              <dd id="modal-size"></dd>
+            </div>
+            <div>
+              <dt>ಬೆಲೆ <span class="en-text">/ Price</span></dt>
+              <dd class="modal-price" id="modal-price"></dd>
+            </div>
+          </dl>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-primary" id="modal-add-bag">
+              + ಪುಸ್ತಕ ಚೀಲಕ್ಕೆ ಸೇರಿಸಿ <span class="en-text">· Add to Book Bag</span>
+            </button>
+            <a class="btn-outline" id="modal-whatsapp-direct" href="#" target="_blank" rel="noopener noreferrer">
+              WhatsApp ಆರ್ಡರ್ <span class="en-text">· Quick Order</span>
+            </a>
+            <a class="btn-link" id="modal-permalink" href="#">
+              ಪ್ರತ್ಯೇಕ ಪುಟ ತೆರೆಯಿರಿ <span class="en-text">· Shareable Page ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Book Bag Drawer (Order & Future Payment Gateway Hub) -->
+  <div class="drawer-backdrop" id="bag-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bag-heading">
+    <aside class="drawer-panel">
+      <header class="drawer-header">
+        <div>
+          <h2 id="bag-heading">ಪುಸ್ತಕ ಚೀಲ <span class="en-text">· Book Bag</span></h2>
+          <p class="drawer-subtitle">ನಿಮ್ಮ ಆಯ್ಕೆಯ ಪುಸ್ತಕಗಳು <span class="en-text">· Your selected books</span></p>
+        </div>
+        <button type="button" class="modal-close" id="bag-close" aria-label="Close Book Bag">✕</button>
+      </header>
+
+      <div class="drawer-body" id="bag-items"></div>
+
+      <footer class="drawer-footer">
+        <div class="drawer-bundles">
+          <button type="button" class="bundle-chip" id="bundle-wordless">
+            + ಶಬ್ದರಹಿತ 3 ಪುಸ್ತಕಗಳ ಸೆಟ್ <span class="en-text">(₹250)</span>
+          </button>
+          <button type="button" class="bundle-chip" id="bundle-all">
+            + ಸಂಪೂರ್ಣ {{TOTAL_BOOKS}} ಪುಸ್ತಕಗಳ ಸಂಗ್ರಹ <span class="en-text">({{TOTAL_PRICE}})</span>
+          </button>
+        </div>
+
+        <div class="drawer-customer-fields">
+          <input type="text" id="customer-name" placeholder="ನಿಮ್ಮ ಹೆಸರು / Your Name (optional)" />
+          <input type="text" id="customer-city" placeholder="ಊರು / City & PIN (optional)" />
+        </div>
+
+        <div class="drawer-total-row">
+          <span>ಒಟ್ಟು ಮೊತ್ತ <span class="en-text">/ Estimated Total</span></span>
+          <strong id="bag-total">₹0</strong>
+        </div>
+
+        <div class="drawer-cta-stack">
+          <button type="button" class="btn-primary btn-full" id="checkout-primary-btn">
+            WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಕಳುಹಿಸಿ <span class="en-text">· Order via WhatsApp</span>
+          </button>
+          <div class="drawer-secondary-actions">
+            <button type="button" class="btn-outline btn-sm" id="copy-order-btn">
+              ಪಟ್ಟಿ ನಕಲಿಸಿ <span class="en-text">/ Copy List</span>
+            </button>
+            <a class="btn-outline btn-sm" href="tel:+{{PHONE_RAW}}">
+              ಕರೆ ಮಾಡಿ <span class="en-text">/ Call</span>
+            </a>
+            <button type="button" class="btn-link btn-sm" id="clear-bag-btn">
+              ಖಾಲಿ ಮಾಡಿ <span class="en-text">/ Clear</span>
+            </button>
+          </div>
+          <p class="drawer-payment-hint" id="payment-hint">
+            ಅಂಚೆ ವೆಚ್ಚ ಮತ್ತು ಲಭ್ಯತೆಯನ್ನು WhatsApp ನಲ್ಲಿ ಖಚಿತಪಡಿಸಲಾಗುತ್ತದೆ.
+            <span class="en-text"> · Shipping &amp; availability confirmed directly on WhatsApp. Online UPI/Card checkout ready for future activation.</span>
+          </p>
+        </div>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Subtle Notification Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script>
+    window.__SITE_DATA__ = {{SITE_DATA_JSON}};
+    window.__ASSET_PREFIX__ = "";
+  </script>
+  <script src="scripts/checkout.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+{
+  "publisher": {
+    "name_kn": "ಎಲ್ಲರ ಪುಸ್ತಕ",
+    "name_en": "Yellara Pustaka",
+    "tagline_kn": "ಮಕ್ಕಳ ಕಲಾಲೋಕದ ಆಪ್ತ ಚಿತ್ರಪುಸ್ತಕಗಳು",
+    "tagline_en": "Independent Kannada Picture & Art Books",
+    "hero_title_kn": "ಚಿತ್ರಗಳೇ ಕಥೆಯಾಗುವ, ಮಕ್ಕಳ ಕಲ್ಪನೆ ಅರಳುವ ಪುಸ್ತಕ ಲೋಕ",
+    "hero_title_en": "Where illustration tells the story and children become artists.",
+    "hero_intro_kn": "‘ಎಲ್ಲರ ಪುಸ್ತಕ’ವು ಮಕ್ಕಳಿಗಾಗಿ ವಿಶಿಷ್ಟ ಚಿತ್ರಪುಸ್ತಕಗಳನ್ನು, ಶಬ್ದರಹಿತ ಕಲಾಕೃತಿಗಳನ್ನು ಹಾಗೂ ಮಕ್ಕಳೇ ಬರೆದು ಚಿತ್ರಿಸಿದ ಪುಸ್ತಕಗಳನ್ನು ಪ್ರಕಟಿಸುವ ಸ್ವತಂತ್ರ ಕನ್ನಡ ಪ್ರಕಾಶನ. ಜಲವರ್ಣ, ವಾರ್ಲಿ ಕಲೆ, ಕಸೂತಿ, ಪೇಪರ್ ಕೊಲಾಜ್ ಮತ್ತು ಸ್ಕ್ರಿಬ್ಲಿಂಗ್‌ನಂತಹ ವೈವಿಧ್ಯಮಯ ಕಲಾಪ್ರಕಾರಗಳು ಇಲ್ಲಿ ಪುಸ್ತಕ ರೂಪ ಪಡೆಯುತ್ತವೆ.",
+    "hero_intro_en": "Yellara Pustaka is an independent Kannada art-book publisher celebrating visual storytelling. From watercolor landscapes and Warli folk motifs to textile stitchwork, paper collage, and children's own authored picture books—each volume is crafted as a tactile artwork.",
+    "about_title_kn": "ಎಲ್ಲರ ಪುಸ್ತಕದ ಕುರಿತು",
+    "about_title_en": "About the Press",
+    "about_paragraphs_kn": [
+      "ಎಳೆಯ ವಯಸ್ಸಿನಲ್ಲಿಯೇ ಮಕ್ಕಳಿಗೆ ಚಿತ್ರಗಳ ಮೂಲಕ ಜಗತ್ತನ್ನು ನೋಡುವ, ಪ್ರಶ್ನಿಸುವ ಮತ್ತು ತಮ್ಮದೇ ಕಥೆಗಳನ್ನು ಕಟ್ಟಿಕೊಳ್ಳುವ ಸ್ವಾತಂತ್ರ್ಯವನ್ನು ನೀಡುವುದು ‘ಎಲ್ಲರ ಪುಸ್ತಕ’ದ ಮೂಲ ಆಶಯ.",
+      "ನಮ್ಮ ಪ್ರಕಟಣೆಗಳಲ್ಲಿ ವೃತ್ತಿಪರ ಕಲಾವಿದರು ರಚಿಸಿದ ಚಿತ್ರಪುಸ್ತಕಗಳಷ್ಟೇ ಅಲ್ಲದೆ, ಶಬ್ದರಹಿತ ಪುಸ್ತಕಗಳು ಮತ್ತು ಕರ್ನಾಟಕದ ಶಾಲಾ ಮಕ್ಕಳೇ ತಮ್ಮ ಸುತ್ತಲಿನ ಬದುಕು, ಪರಂಪರೆ, ಊಟ-ತಿಂಡಿ, ಪ್ರಕೃತಿ ಹಾಗೂ ಕನಸುಗಳನ್ನು ಚಿತ್ರಿಸಿ ರಚಿಸಿದ ಪುಸ್ತಕಗಳೂ ಸೇರಿವೆ."
+    ],
+    "about_paragraphs_en": [
+      "Yellara Pustaka ('Everyone's Book') believes picture books are a child's first art gallery. Every edition balances tactile design, authentic Kannada voice, and original handmade artwork.",
+      "Alongside illustrated and wordless books by artists and educators, our signature series publishes books written and illustrated entirely by children across Karnataka—preserving their everyday wonder, local heritage, and fearless visual expression."
+    ]
+  },
+  "contact": {
+    "phone_display": "+91 91411 84535",
+    "phone_raw": "919141184535",
+    "whatsapp_display": "+91 6363 473 466",
+    "whatsapp_number": "916363473466",
+    "instagram_handle": "yellara_pustaka",
+    "instagram_url": "https://www.instagram.com/yellara_pustaka/",
+    "location_kn": "ಕರ್ನಾಟಕ, ಭಾರತ",
+    "location_en": "Karnataka, India"
+  },
+  "payment": {
+    "mode": "whatsapp",
+    "currency": "₹",
+    "razorpay_key_id": "",
+    "upi_id": "",
+    "upi_name": "Yellara Pustaka",
+    "note_kn": "ಸದ್ಯಕ್ಕೆ ನಿಮ್ಮ ಆಯ್ಕೆಯ ಪುಸ್ತಕಗಳನ್ನು ‘ಪುಸ್ತಕ ಚೀಲ’ಕ್ಕೆ ಸೇರಿಸಿ WhatsApp ಅಥವಾ ಕರೆಯ ಮೂಲಕ ನೇರವಾಗಿ ಆರ್ಡರ್ ಮಾಡಬಹುದು. ಶೀಘ್ರದಲ್ಲೇ ಆನ್‌ಲೈನ್ ಪಾವತಿ (UPI / Card) ಸೌಲಭ್ಯ ಲಭ್ಯವಾಗಲಿದೆ.",
+    "note_en": "Select books into your Book Bag to send a ready-made order directly via WhatsApp or phone. Online payment gateway (Razorpay / UPI) integration is built in and ready to activate."
+  },
+  "collections": [
+    {
+      "id": "chitra-pustaka",
+      "name_kn": "ಮಕ್ಕಳ ಚಿತ್ರಪುಸ್ತಕಗಳು",
+      "name_en": "Illustrated Picture Books",
+      "description_kn": "ಪುಟ್ಟ ಮಕ್ಕಳಿಗೆ ಅಕ್ಷರ, ರುಚಿ, ಪ್ರಕೃತಿ, ಸಂತೆ ಮತ್ತು ಕಲ್ಪನಾಲೋಕವನ್ನು ಪರಿಚಯಿಸುವ ವರ್ಣರಂಜಿತ ಚಿತ್ರಪುಸ್ತಕಗಳು.",
+      "description_en": "Warmly illustrated stories introducing first words, tastes, nature walks, village markets, and playful imagination.",
+      "accent": "#1D5B79"
+    },
+    {
+      "id": "shabdarahita",
+      "name_kn": "ಶಬ್ದರಹಿತ ಚಿತ್ರ ಪುಸ್ತಕಗಳು",
+      "name_en": "Wordless Picture Books",
+      "description_kn": "ಪದಗಳ ಹಂಗಿಲ್ಲದೆ ಕೇವಲ ಚಿತ್ರಗಳ ಮೂಲಕವೇ ಮಕ್ಕಳು ತಮ್ಮದೇ ಕಥೆಯನ್ನು ಕಲ್ಪಿಸಿಕೊಂಡು ಹೇಳಲು ನೆರವಾಗುವ ವಿಶಿಷ್ಟ ಪುಸ್ತಕಗಳು.",
+      "description_en": "Silent visual narratives—from accordion folds to Warli art—inviting children to read, imagine, and tell stories in their own words.",
+      "accent": "#8F2424"
+    },
+    {
+      "id": "makkale-rachisida",
+      "name_kn": "ಮಕ್ಕಳೇ ರಚಿಸಿದ ಮಕ್ಕಳ ಚಿತ್ರಪುಸ್ತಕಗಳು",
+      "name_en": "Created by Children",
+      "description_kn": "ಮಕ್ಕಳೇ ಬರೆದು, ತಮ್ಮದೇ ಮುಗ್ಧ ಹಾಗೂ ಸೃಜನಶೀಲ ಕಲಾಶೈಲಿಯಲ್ಲಿ ಚಿತ್ರಿಸಿ ರೂಪಿಸಿದ ಅಪೂರ್ವ ಚಿತ್ರಪುಸ್ತಕಗಳ ಸರಣಿ.",
+      "description_en": "A landmark series written and illustrated entirely by children—capturing village traditions, childhood joys, watercolor, collage, embroidery, and scribbling.",
+      "accent": "#1E5641"
+    }
+  ]
+}
