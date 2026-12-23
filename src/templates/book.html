@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="kn">
+<html lang="kn" data-lang="kn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{BOOK_TITLE}} ({{BOOK_TITLE_EN}}) — {{PUBLISHER_KN}}</title>
+  <title>{{BOOK_TITLE}} — {{PUBLISHER_KN}}</title>
   <meta name="description" content="{{BOOK_SUMMARY_EN}}" />
   <meta property="og:title" content="{{BOOK_TITLE}} — {{PUBLISHER_KN}}" />
   <meta property="og:description" content="{{BOOK_SUMMARY_EN}}" />
@@ -13,51 +13,100 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600&family=Noto+Serif+Kannada:wght@400;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@400;600;700&display=swap"
     rel="stylesheet"
   />
+  <script>
+    (function () {
+      try {
+        var lang = localStorage.getItem("yp_lang");
+        if (lang === "en" || lang === "kn") {
+          document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.setAttribute("lang", lang);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="../../styles/theme.css" />
 </head>
 <body class="book-detail-page">
+  <canvas class="sketchbook-bg" id="sketchbook-bg" aria-hidden="true"></canvas>
+
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="../../index.html">
-        <img class="brand__logo" src="../../images/logo.jpg" alt="{{PUBLISHER_KN}} logo" width="44" height="60" />
+        <img class="brand__logo" src="../../images/logo.jpg" alt="{{PUBLISHER_KN}}" width="44" height="59" />
         <div class="brand__text">
-          <span class="brand__kn">{{PUBLISHER_KN}}</span>
-          <span class="brand__en en-text">{{PUBLISHER_EN}}</span>
+          <span class="brand__name t-kn">{{PUBLISHER_KN}}</span>
+          <span class="brand__name brand__name--en t-en">{{PUBLISHER_EN}}</span>
         </div>
       </a>
 
-      <nav class="site-nav" aria-label="Breadcrumb navigation">
-        <a href="../../index.html#catalog">← ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು <span class="en-text">/ All Books</span></a>
-        <a href="../../index.html#about">ನಮ್ಮ ಬಗ್ಗೆ <span class="en-text">/ About</span></a>
-        <a href="../../index.html#contact">ಸಂಪರ್ಕ <span class="en-text">/ Contact</span></a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav__link is-active" href="../../index.html#catalogue">
+          <span class="t-kn">ಪುಸ್ತಕ ಪಟ್ಟಿ</span>
+          <span class="t-en">Catalogue</span>
+        </a>
+        <a class="site-nav__link" href="../../index.html#workshops">
+          <span class="t-kn">ಕಾರ್ಯಾಗಾರಗಳು ಮತ್ತು ಸಹಯೋಗ</span>
+          <span class="t-en">Workshops &amp; Collaborations</span>
+        </a>
+        <a class="site-nav__link" href="../../index.html#founders">
+          <span class="t-kn">ಸ್ಥಾಪಕರು</span>
+          <span class="t-en">Founders</span>
+        </a>
+        <a class="site-nav__link" href="../../index.html#contact">
+          <span class="t-kn">ಸಂಪರ್ಕ</span>
+          <span class="t-en">Contact</span>
+        </a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="lang-toggle" id="lang-toggle" aria-pressed="false">
-          <span class="lang-toggle__label">ಕನ್ನಡ + EN</span>
-        </button>
-        <button type="button" class="bag-trigger" id="bag-trigger" aria-controls="bag-drawer" aria-expanded="false">
-          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M6 7h12l1 13H5L6 7z" />
-            <path d="M9 7a3 3 0 0 1 6 0" />
-          </svg>
-          <span>ಪುಸ್ತಕ ಚೀಲ <span class="en-text">/ Bag</span></span>
-          <span class="bag-trigger__count" id="bag-count">0</span>
-        </button>
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button type="button" class="lang-switch__btn" data-set-lang="kn" aria-pressed="true">ಕನ್ನಡ</button>
+          <button type="button" class="lang-switch__btn" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
       </div>
     </div>
+
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <div class="container mobile-nav__inner">
+        <a class="mobile-nav__link is-active" href="../../index.html#catalogue">
+          <span class="t-kn">ಪುಸ್ತಕ ಪಟ್ಟಿ</span>
+          <span class="t-en">Catalogue</span>
+        </a>
+        <a class="mobile-nav__link" href="../../index.html#workshops">
+          <span class="t-kn">ಕಾರ್ಯಾಗಾರಗಳು</span>
+          <span class="t-en">Workshops</span>
+        </a>
+        <a class="mobile-nav__link" href="../../index.html#founders">
+          <span class="t-kn">ಸ್ಥಾಪಕರು</span>
+          <span class="t-en">Founders</span>
+        </a>
+        <a class="mobile-nav__link" href="../../index.html#contact">
+          <span class="t-kn">ಸಂಪರ್ಕ</span>
+          <span class="t-en">Contact</span>
+        </a>
+      </div>
+    </nav>
   </header>
 
-  <main class="container book-page-main">
+  <main class="container book-page-main page-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">ಮುಖಪುಟ <span class="en-text">/ Home</span></a>
+      <a href="../../index.html">
+        <span class="t-kn">ಮುಖಪುಟ</span>
+        <span class="t-en">Home</span>
+      </a>
       <span>/</span>
-      <span>{{BOOK_COLLECTION_KN}}</span>
+      <a href="../../index.html#catalogue">
+        <span class="t-kn">{{BOOK_COLLECTION_KN}}</span>
+        <span class="t-en">{{BOOK_COLLECTION_EN}}</span>
+      </a>
       <span>/</span>
-      <span aria-current="page">{{BOOK_TITLE}}</span>
+      <span aria-current="page">
+        <span class="t-kn">{{BOOK_TITLE}}</span>
+        <span class="t-en">{{BOOK_TITLE_EN}}</span>
+      </span>
     </nav>
 
     <article class="book-showcase">
@@ -65,52 +114,66 @@
         <div class="modal-artwork-stage" id="detail-artwork-stage">
           <img
             src="{{BOOK_COVER}}"
-            alt="{{BOOK_TITLE}} ({{BOOK_TITLE_EN}})"
+            alt="{{BOOK_TITLE}}"
             width="{{BOOK_COVER_WIDTH}}"
             height="{{BOOK_COVER_HEIGHT}}"
           />
         </div>
         <button type="button" class="btn-ghost-sm" id="detail-zoom-btn">
-          🔍 ಕಲಾಕೃತಿಯನ್ನು ಹತ್ತಿರದಿಂದ ನೋಡಿ <span class="en-text">/ Toggle Artwork Zoom</span>
+          <span class="t-kn">🔍 ಕಲಾಕೃತಿಯನ್ನು ಹತ್ತಿರದಿಂದ ನೋಡಿ</span>
+          <span class="t-en">🔍 Toggle Artwork Zoom</span>
         </button>
       </div>
 
       <div class="book-showcase__info">
         <span class="book-card__collection-tag" style="--tag-accent: {{BOOK_COLLECTION_ACCENT}}">
-          {{BOOK_COLLECTION_KN}} <span class="en-text">· {{BOOK_COLLECTION_EN}}</span>
+          <span class="t-kn">{{BOOK_COLLECTION_KN}}</span>
+          <span class="t-en">{{BOOK_COLLECTION_EN}}</span>
         </span>
 
-        <h1 class="book-showcase__title">{{BOOK_TITLE}}</h1>
-        <p class="book-showcase__title-en en-text">{{BOOK_TITLE_EN}}</p>
+        <h1 class="book-showcase__title">
+          <span class="t-kn">{{BOOK_TITLE}}</span>
+          <span class="t-en">{{BOOK_TITLE_EN}}</span>
+        </h1>
         <p class="book-showcase__author">
-          {{BOOK_AUTHOR}} <span class="en-text">· {{BOOK_AUTHOR_EN}}</span>
+          <span class="t-kn">{{BOOK_AUTHOR}}</span>
+          <span class="t-en">{{BOOK_AUTHOR_EN}}</span>
         </p>
 
-        <div class="modal-prose">
+        <div class="modal-prose t-kn">
           {{BOOK_DESCRIPTION_HTML}}
         </div>
 
-        <p class="modal-summary-en en-text">{{BOOK_SUMMARY_EN}}</p>
+        <p class="modal-summary-en t-en">{{BOOK_SUMMARY_EN}}</p>
 
         <dl class="modal-specs">
           <div>
-            <dt>ಕಲಾಶೈಲಿ <span class="en-text">/ Art Medium</span></dt>
-            <dd>{{BOOK_ART_STYLE}} <span class="en-text">· {{BOOK_ART_STYLE_EN}}</span></dd>
+            <dt>
+              <span class="t-kn">ಕಲಾಶೈಲಿ</span>
+              <span class="t-en">Art Medium</span>
+            </dt>
+            <dd>
+              <span class="t-kn">{{BOOK_ART_STYLE}}</span>
+              <span class="t-en">{{BOOK_ART_STYLE_EN}}</span>
+            </dd>
           </div>
           <div>
-            <dt>ಪುಸ್ತಕದ ಗಾತ್ರ <span class="en-text">/ Size</span></dt>
+            <dt>
+              <span class="t-kn">ಪುಸ್ತಕದ ಗಾತ್ರ</span>
+              <span class="t-en">Size</span>
+            </dt>
             <dd>{{BOOK_SIZE}}</dd>
           </div>
           <div>
-            <dt>ಬೆಲೆ <span class="en-text">/ Price</span></dt>
+            <dt>
+              <span class="t-kn">ಬೆಲೆ</span>
+              <span class="t-en">Price</span>
+            </dt>
             <dd class="modal-price">{{BOOK_PRICE}}</dd>
           </div>
         </dl>
 
         <div class="modal-actions">
-          <button type="button" class="btn-primary" data-add-bag="{{BOOK_ID}}">
-            + ಪುಸ್ತಕ ಚೀಲಕ್ಕೆ ಸೇರಿಸಿ <span class="en-text">· Add to Book Bag</span>
-          </button>
           <a
             class="btn-outline"
             id="detail-whatsapp-btn"
@@ -118,7 +181,12 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            WhatsApp ನಲ್ಲಿ ಆರ್ಡರ್ ಮಾಡಿ <span class="en-text">· Order via WhatsApp</span>
+            <span class="t-kn">ಈ ಪುಸ್ತಕದ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ</span>
+            <span class="t-en">Inquire on WhatsApp</span>
+          </a>
+          <a class="btn-link" href="../../index.html#catalogue">
+            <span class="t-kn">← ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು</span>
+            <span class="t-en">← All Books</span>
           </a>
         </div>
       </div>
@@ -131,7 +199,8 @@
 
     <section class="related-section">
       <h2 class="related-section__title">
-        ಇದೇ ವಿಭಾಗದ ಇನ್ನಷ್ಟು ಪುಸ್ತಕಗಳು <span class="en-text">· More from {{BOOK_COLLECTION_EN}}</span>
+        <span class="t-kn">ಇದೇ ವಿಭಾಗದ ಇನ್ನಷ್ಟು ಪುಸ್ತಕಗಳು</span>
+        <span class="t-en">More from {{BOOK_COLLECTION_EN}}</span>
       </h2>
       <div class="related-grid">
         {{RELATED_BOOKS_HTML}}
@@ -141,63 +210,23 @@
 
   <footer class="site-footer">
     <div class="container footer-bottom">
-      <p>© {{PUBLISHER_KN}} ({{PUBLISHER_EN}}) · Mobile: <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a> · WhatsApp: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{WHATSAPP_DISPLAY}}</a> · <a href="{{INSTAGRAM_URL}}">@{{INSTAGRAM_HANDLE}}</a></p>
-      <a href="../../index.html">ಎಲ್ಲಾ ಪುಸ್ತಕಗಳಿಗೆ ಹಿಂತಿರುಗಿ ↑ <span class="en-text">All Books</span></a>
+      <p>
+        <span class="t-kn">© {{PUBLISHER_KN}} · ದೂರವಾಣಿ: <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a> · WhatsApp: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{WHATSAPP_DISPLAY}}</a> · <a href="{{INSTAGRAM_URL}}">@{{INSTAGRAM_HANDLE}}</a></span>
+        <span class="t-en">© {{PUBLISHER_EN}} · Mobile: <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a> · WhatsApp: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{WHATSAPP_DISPLAY}}</a> · <a href="{{INSTAGRAM_URL}}">@{{INSTAGRAM_HANDLE}}</a></span>
+      </p>
+      <a href="../../index.html#catalogue">
+        <span class="t-kn">ಎಲ್ಲಾ ಪುಸ್ತಕಗಳಿಗೆ ಹಿಂತಿರುಗಿ ↑</span>
+        <span class="t-en">Back to Catalogue ↑</span>
+      </a>
     </div>
   </footer>
-
-  <!-- Slide-Over Book Bag Drawer -->
-  <div class="drawer-backdrop" id="bag-drawer" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="bag-heading">
-    <aside class="drawer-panel">
-      <header class="drawer-header">
-        <div>
-          <h2 id="bag-heading">ಪುಸ್ತಕ ಚೀಲ <span class="en-text">· Book Bag</span></h2>
-          <p class="drawer-subtitle">ನಿಮ್ಮ ಆಯ್ಕೆಯ ಪುಸ್ತಕಗಳು <span class="en-text">· Your selected books</span></p>
-        </div>
-        <button type="button" class="modal-close" id="bag-close" aria-label="Close Book Bag">✕</button>
-      </header>
-
-      <div class="drawer-body" id="bag-items"></div>
-
-      <footer class="drawer-footer">
-        <div class="drawer-customer-fields">
-          <input type="text" id="customer-name" placeholder="ನಿಮ್ಮ ಹೆಸರು / Your Name (optional)" />
-          <input type="text" id="customer-city" placeholder="ಊರು / City & PIN (optional)" />
-        </div>
-
-        <div class="drawer-total-row">
-          <span>ಒಟ್ಟು ಮೊತ್ತ <span class="en-text">/ Estimated Total</span></span>
-          <strong id="bag-total">₹0</strong>
-        </div>
-
-        <div class="drawer-cta-stack">
-          <button type="button" class="btn-primary btn-full" id="checkout-primary-btn">
-            WhatsApp ಮೂಲಕ ಆರ್ಡರ್ ಕಳುಹಿಸಿ <span class="en-text">· Order via WhatsApp</span>
-          </button>
-          <div class="drawer-secondary-actions">
-            <button type="button" class="btn-outline btn-sm" id="copy-order-btn">
-              ಪಟ್ಟಿ ನಕಲಿಸಿ <span class="en-text">/ Copy List</span>
-            </button>
-            <a class="btn-outline btn-sm" href="tel:+{{PHONE_RAW}}">
-              ಕರೆ ಮಾಡಿ <span class="en-text">/ Call</span>
-            </a>
-            <button type="button" class="btn-link btn-sm" id="clear-bag-btn">
-              ಖಾಲಿ ಮಾಡಿ <span class="en-text">/ Clear</span>
-            </button>
-          </div>
-        </div>
-      </footer>
-    </aside>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script>
     window.__SITE_DATA__ = {{SITE_DATA_JSON}};
     window.__CURRENT_BOOK__ = {{CURRENT_BOOK_JSON}};
     window.__ASSET_PREFIX__ = "../../";
   </script>
-  <script src="../../scripts/checkout.js"></script>
+  <script src="../../scripts/sketchbook-bg.js"></script>
   <script src="../../scripts/app.js"></script>
 </body>
 </html>
