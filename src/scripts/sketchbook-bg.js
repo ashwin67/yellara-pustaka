@@ -637,9 +637,15 @@
     return clamp(window.scrollY / maxScroll, 0, 1);
   }
 
-  function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
+  function resize(force) {
+    const nextW = window.innerWidth;
+    const nextH = window.innerHeight;
+    // Ignore minor height jitter caused by mobile browser address-bar show/hide on scroll
+    if (!force && width > 0 && Math.abs(nextW - width) <= 2 && Math.abs(nextH - height) < 150) {
+      return;
+    }
+    width = nextW;
+    height = nextH;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
@@ -744,8 +750,11 @@
   // Initial setup
   targetP = computeScrollProgress();
   currentP = targetP;
-  resize();
+  resize(true);
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", resize, { passive: true });
+  window.addEventListener("resize", () => resize(false), { passive: true });
+  window.addEventListener("orientationchange", () => setTimeout(() => resize(true), 120), {
+    passive: true,
+  });
 })();

@@ -72,11 +72,11 @@
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <div class="container mobile-nav__inner">
         <a class="mobile-nav__link is-active" href="../../index.html#catalogue">
-          <span class="t-kn">ಪುಸ್ತಕ ಪಟ್ಟಿ</span>
-          <span class="t-en">Catalogue</span>
+          <span class="t-kn">ಪುಸ್ತಕಗಳು</span>
+          <span class="t-en">Books</span>
         </a>
         <a class="mobile-nav__link" href="../../index.html#workshops">
-          <span class="t-kn">ಕಾರ್ಯಾಗಾರಗಳು</span>
+          <span class="t-kn">ಕಾರ್ಯಾಗಾರ</span>
           <span class="t-en">Workshops</span>
         </a>
         <a class="mobile-nav__link" href="../../index.html#founders">
@@ -93,25 +93,20 @@
 
   <main class="container book-page-main page-main">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="../../index.html">
-        <span class="t-kn">ಮುಖಪುಟ</span>
-        <span class="t-en">Home</span>
-      </a>
-      <span>/</span>
       <a href="../../index.html#catalogue">
+        <span class="t-kn">← ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು</span>
+        <span class="t-en">← All Books</span>
+      </a>
+      <span class="breadcrumbs__sep">/</span>
+      <span>
         <span class="t-kn">{{BOOK_COLLECTION_KN}}</span>
         <span class="t-en">{{BOOK_COLLECTION_EN}}</span>
-      </a>
-      <span>/</span>
-      <span aria-current="page">
-        <span class="t-kn">{{BOOK_TITLE}}</span>
-        <span class="t-en">{{BOOK_TITLE_EN}}</span>
       </span>
     </nav>
 
     <article class="book-showcase">
       <div class="book-showcase__artwork">
-        <div class="modal-artwork-stage" id="detail-artwork-stage">
+        <div class="book-showcase__stage">
           <img
             src="{{BOOK_COVER}}"
             alt="{{BOOK_TITLE}}"
@@ -119,10 +114,6 @@
             height="{{BOOK_COVER_HEIGHT}}"
           />
         </div>
-        <button type="button" class="btn-ghost-sm" id="detail-zoom-btn">
-          <span class="t-kn">🔍 ಕಲಾಕೃತಿಯನ್ನು ಹತ್ತಿರದಿಂದ ನೋಡಿ</span>
-          <span class="t-en">🔍 Toggle Artwork Zoom</span>
-        </button>
       </div>
 
       <div class="book-showcase__info">
@@ -150,7 +141,7 @@
           <div>
             <dt>
               <span class="t-kn">ಕಲಾಶೈಲಿ</span>
-              <span class="t-en">Art Medium</span>
+              <span class="t-en">Medium</span>
             </dt>
             <dd>
               <span class="t-kn">{{BOOK_ART_STYLE}}</span>
@@ -159,10 +150,13 @@
           </div>
           <div>
             <dt>
-              <span class="t-kn">ಪುಸ್ತಕದ ಗಾತ್ರ</span>
+              <span class="t-kn">ಗಾತ್ರ</span>
               <span class="t-en">Size</span>
             </dt>
-            <dd>{{BOOK_SIZE}}</dd>
+            <dd>
+              <span class="t-kn">{{BOOK_SIZE_KN}}</span>
+              <span class="t-en">{{BOOK_SIZE_EN}}</span>
+            </dd>
           </div>
           <div>
             <dt>
@@ -181,12 +175,8 @@
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span class="t-kn">ಈ ಪುಸ್ತಕದ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ</span>
+            <span class="t-kn">ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ</span>
             <span class="t-en">Inquire on WhatsApp</span>
-          </a>
-          <a class="btn-link" href="../../index.html#catalogue">
-            <span class="t-kn">← ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು</span>
-            <span class="t-en">← All Books</span>
           </a>
         </div>
       </div>
@@ -208,10 +198,10 @@
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer site-footer--compact">
     <div class="container footer-bottom">
       <p>
-        <span class="t-kn">© {{PUBLISHER_KN}} · ದೂರವಾಣಿ: <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a> · WhatsApp: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{WHATSAPP_DISPLAY}}</a> · <a href="{{INSTAGRAM_URL}}">@{{INSTAGRAM_HANDLE}}</a></span>
+        <span class="t-kn">© {{PUBLISHER_KN}} · ದೂರವಾಣಿ: <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a> · ವಾಟ್ಸಾಪ್: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{WHATSAPP_DISPLAY}}</a></span>
         <span class="t-en">© {{PUBLISHER_EN}} · Mobile: <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a> · WhatsApp: <a href="https://wa.me/{{WHATSAPP_NUMBER}}">{{WHATSAPP_DISPLAY}}</a> · <a href="{{INSTAGRAM_URL}}">@{{INSTAGRAM_HANDLE}}</a></span>
       </p>
       <a href="../../index.html#catalogue">

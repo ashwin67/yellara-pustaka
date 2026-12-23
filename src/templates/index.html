@@ -76,15 +76,15 @@
       </div>
     </div>
 
-    <!-- Mobile Tab Bar (visible on tablets & phones) -->
+    <!-- Mobile 4-Column Tab Bar (fits cleanly without clipping) -->
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <div class="container mobile-nav__inner">
         <a class="mobile-nav__link" href="#catalogue" data-nav-target="catalogue">
-          <span class="t-kn">ಪುಸ್ತಕ ಪಟ್ಟಿ</span>
-          <span class="t-en">Catalogue</span>
+          <span class="t-kn">ಪುಸ್ತಕಗಳು</span>
+          <span class="t-en">Books</span>
         </a>
         <a class="mobile-nav__link" href="#workshops" data-nav-target="workshops">
-          <span class="t-kn">ಕಾರ್ಯಾಗಾರಗಳು</span>
+          <span class="t-kn">ಕಾರ್ಯಾಗಾರ</span>
           <span class="t-en">Workshops</span>
         </a>
         <a class="mobile-nav__link" href="#founders" data-nav-target="founders">
@@ -133,7 +133,7 @@
           <div class="hero__cta-row">
             <a href="#catalogue" class="btn-primary">
               <span class="t-kn">ಪುಸ್ತಕ ಪಟ್ಟಿ ನೋಡಿ ({{TOTAL_BOOKS}})</span>
-              <span class="t-en">Explore Catalogue ({{TOTAL_BOOKS}} Books)</span>
+              <span class="t-en">Explore Catalogue ({{TOTAL_BOOKS}})</span>
             </a>
             <a href="#workshops" class="btn-outline">
               <span class="t-kn">ಕಾರ್ಯಾಗಾರಗಳು ಮತ್ತು ಸಹಯೋಗ</span>
@@ -171,8 +171,8 @@
         <div class="container filter-bar__inner">
           <div class="filter-tabs" role="tablist" aria-label="Filter by book collection">
             <button type="button" class="filter-tab is-active" data-filter-collection="all" role="tab" aria-selected="true">
-              <span class="t-kn">ಎಲ್ಲಾ ಪುಸ್ತಕಗಳು</span>
-              <span class="t-en">All Books</span>
+              <span class="t-kn">ಎಲ್ಲಾ</span>
+              <span class="t-en">All</span>
               <span class="filter-tab__count">{{TOTAL_BOOKS}}</span>
             </button>
             <button type="button" class="filter-tab" data-filter-collection="chitra-pustaka" role="tab" aria-selected="false">
@@ -187,13 +187,42 @@
             </button>
             <button type="button" class="filter-tab" data-filter-collection="makkale-rachisida" role="tab" aria-selected="false">
               <span class="t-kn">ಮಕ್ಕಳೇ ರಚಿಸಿದ</span>
-              <span class="t-en">Created by Children</span>
+              <span class="t-en">By Children</span>
               <span class="filter-tab__count">{{COUNT_MAKKALE}}</span>
             </button>
           </div>
 
           <div class="filter-controls">
-            <div class="medium-pills" aria-label="Filter by art medium">
+            <div class="filter-search-row">
+              <label class="search-box">
+                <span class="sr-only">Search books</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-3.5-3.5" />
+                </svg>
+                <input
+                  type="search"
+                  id="catalog-search"
+                  placeholder="ಶೀರ್ಷಿಕೆ, ಲೇಖಕರು ಹುಡುಕಿ..."
+                  data-placeholder-kn="ಶೀರ್ಷಿಕೆ, ಲೇಖಕರು ಹುಡುಕಿ..."
+                  data-placeholder-en="Search title, author, medium..."
+                  autocomplete="off"
+                />
+              </label>
+
+              <button
+                type="button"
+                class="medium-toggle-btn"
+                id="medium-toggle-btn"
+                aria-expanded="false"
+                aria-controls="medium-pills"
+              >
+                <span class="t-kn">ಕಲಾಶೈಲಿ</span>
+                <span class="t-en">Medium</span>
+              </button>
+            </div>
+
+            <div class="medium-pills" id="medium-pills" aria-label="Filter by art medium">
               <button type="button" class="medium-pill is-active" data-filter-medium="all">
                 <span class="t-kn">ಎಲ್ಲಾ ಕಲಾಶೈಲಿ</span>
                 <span class="t-en">All Media</span>
@@ -223,22 +252,6 @@
                 <span class="t-en">Accordion</span>
               </button>
             </div>
-
-            <label class="search-box">
-              <span class="sr-only">Search books</span>
-              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-3.5-3.5" />
-              </svg>
-              <input
-                type="search"
-                id="catalog-search"
-                placeholder="ಶೀರ್ಷಿಕೆ, ಲೇಖಕರು ಹುಡುಕಿ..."
-                data-placeholder-kn="ಶೀರ್ಷಿಕೆ, ಲೇಖಕರು ಹುಡುಕಿ..."
-                data-placeholder-en="Search title, author, or medium..."
-                autocomplete="off"
-              />
-            </label>
           </div>
         </div>
       </div>
@@ -279,7 +292,7 @@
     </section>
   </main>
 
-  <!-- Contact for Workshops, Collaborations & Books -->
+  <!-- Contact for Workshops, Collaborations & Books (Distinct Dark Archival Ink Band) -->
   <footer class="site-footer" id="contact">
     <div class="container">
       <div class="contact-header">
@@ -306,23 +319,23 @@
           </p>
           <div class="footer-card__actions">
             <a
-              class="btn-primary t-kn"
+              class="btn-footer-primary t-kn"
               href="{{WORKSHOP_WA_URL_KN}}"
               target="_blank"
               rel="noopener noreferrer"
             >
-              ಕಾರ್ಯಾಗಾರ / ಸಹಯೋಗಕ್ಕೆ WhatsApp ಮಾಡಿ
+              ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಸಂಪರ್ಕಿಸಿ
             </a>
             <a
-              class="btn-primary t-en"
+              class="btn-footer-primary t-en"
               href="{{WORKSHOP_WA_URL_EN}}"
               target="_blank"
               rel="noopener noreferrer"
             >
               Inquire on WhatsApp
             </a>
-            <a class="btn-outline" href="tel:+{{PHONE_RAW}}">
-              <span class="t-kn">ನೇರ ಕರೆ: {{PHONE_DISPLAY}}</span>
+            <a class="btn-footer-outline" href="tel:+{{PHONE_RAW}}">
+              <span class="t-kn">ಕರೆ ಮಾಡಿ: {{PHONE_DISPLAY}}</span>
               <span class="t-en">Call {{PHONE_DISPLAY}}</span>
             </a>
           </div>
@@ -343,12 +356,21 @@
               <a href="tel:+{{PHONE_RAW}}">{{PHONE_DISPLAY}}</a>
             </li>
             <li>
-              <span class="contact-list__label">WhatsApp:</span>
+              <span class="contact-list__label">
+                <span class="t-kn">ವಾಟ್ಸಾಪ್:</span>
+                <span class="t-en">WhatsApp:</span>
+              </span>
               <a href="https://wa.me/{{WHATSAPP_NUMBER}}" target="_blank" rel="noopener noreferrer">{{WHATSAPP_DISPLAY}}</a>
             </li>
             <li>
-              <span class="contact-list__label">Instagram:</span>
-              <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer">@{{INSTAGRAM_HANDLE}}</a>
+              <span class="contact-list__label">
+                <span class="t-kn">ಇನ್‌ಸ್ಟಾಗ್ರಾಮ್:</span>
+                <span class="t-en">Instagram:</span>
+              </span>
+              <a href="{{INSTAGRAM_URL}}" target="_blank" rel="noopener noreferrer">
+                <span class="t-kn">ಎಲ್ಲರ ಪುಸ್ತಕ ಪುಟ ↗</span>
+                <span class="t-en">@{{INSTAGRAM_HANDLE}}</span>
+              </a>
             </li>
             <li>
               <span class="contact-list__label">
@@ -374,15 +396,15 @@
             <span class="t-en">{{SCHOOLS_DESC_EN}}</span>
           </p>
           <a
-            class="btn-outline t-kn"
+            class="btn-footer-outline t-kn"
             href="{{BOOKS_WA_URL_KN}}"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ಪುಸ್ತಕಗಳಿಗಾಗಿ WhatsApp ನಲ್ಲಿ ವಿಚಾರಿಸಿ
+            ಪುಸ್ತಕಗಳ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ
           </a>
           <a
-            class="btn-outline t-en"
+            class="btn-footer-outline t-en"
             href="{{BOOKS_WA_URL_EN}}"
             target="_blank"
             rel="noopener noreferrer"
@@ -405,40 +427,28 @@
     </div>
   </footer>
 
-  <!-- Artwork Lightbox & Book Overview Modal -->
+  <!-- Clean, Uncluttered Book Overview Modal -->
   <div class="modal-backdrop" id="book-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-dialog">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <header class="modal-topbar">
+        <div class="modal-topbar__left">
+          <div class="modal-nav-arrows">
+            <button type="button" class="modal-icon-btn" id="modal-prev" aria-label="Previous book">‹</button>
+            <button type="button" class="modal-icon-btn" id="modal-next" aria-label="Next book">›</button>
+          </div>
+          <span class="book-card__collection-tag" id="modal-collection"></span>
+        </div>
+        <button type="button" class="modal-icon-btn modal-icon-btn--close" id="modal-close" aria-label="Close">✕</button>
+      </header>
 
       <div class="modal-layout">
         <div class="modal-artwork-pane">
-          <div class="modal-artwork-stage" id="modal-artwork-stage">
+          <div class="modal-artwork-stage">
             <img id="modal-cover" src="" alt="" />
-          </div>
-          <div class="modal-artwork-bar">
-            <button type="button" class="btn-ghost-sm" id="modal-zoom-btn">
-              <span class="t-kn">🔍 ಹತ್ತಿರದಿಂದ ನೋಡಿ</span>
-              <span class="t-en">🔍 Zoom Artwork</span>
-            </button>
-            <div class="modal-nav-arrows">
-              <button type="button" class="btn-ghost-sm" id="modal-prev" aria-label="Previous book">
-                <span class="t-kn">← ಹಿಂದಿನದು</span>
-                <span class="t-en">← Previous</span>
-              </button>
-              <button type="button" class="btn-ghost-sm" id="modal-next" aria-label="Next book">
-                <span class="t-kn">ಮುಂದಿನದು →</span>
-                <span class="t-en">Next →</span>
-              </button>
-            </div>
           </div>
         </div>
 
         <div class="modal-details-pane">
-          <div class="modal-meta-top">
-            <span class="book-card__collection-tag" id="modal-collection"></span>
-            <span class="modal-catalog-num" id="modal-catalog-num"></span>
-          </div>
-
           <h2 class="modal-title" id="modal-title"></h2>
           <p class="modal-author" id="modal-author"></p>
 
@@ -449,14 +459,14 @@
             <div>
               <dt>
                 <span class="t-kn">ಕಲಾಶೈಲಿ</span>
-                <span class="t-en">Art Medium</span>
+                <span class="t-en">Medium</span>
               </dt>
               <dd id="modal-art-style"></dd>
             </div>
             <div>
               <dt>
                 <span class="t-kn">ಗಾತ್ರ</span>
-                <span class="t-en">Format Size</span>
+                <span class="t-en">Size</span>
               </dt>
               <dd id="modal-size"></dd>
             </div>
@@ -471,12 +481,12 @@
 
           <div class="modal-actions">
             <a class="btn-outline" id="modal-whatsapp-inquiry" href="#" target="_blank" rel="noopener noreferrer">
-              <span class="t-kn">ಈ ಪುಸ್ತಕದ ಬಗ್ಗೆ ವಿಚಾರಿಸಿ</span>
+              <span class="t-kn">ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ವಿಚಾರಿಸಿ</span>
               <span class="t-en">Inquire on WhatsApp</span>
             </a>
             <a class="btn-link" id="modal-permalink" href="#">
-              <span class="t-kn">ಪ್ರತ್ಯೇಕ ಪುಟ ತೆರೆಯಿರಿ ↗</span>
-              <span class="t-en">Shareable Page ↗</span>
+              <span class="t-kn">ಪ್ರತ್ಯೇಕ ಪುಟ ↗</span>
+              <span class="t-en">Direct Page ↗</span>
             </a>
           </div>
         </div>

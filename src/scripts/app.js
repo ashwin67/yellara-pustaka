@@ -1,6 +1,6 @@
 /**
  * Yellara Pustaka — Language Switcher, Gallery Filtering,
- * Book Overview Modal & Photo Lightbox
+ * Clean Book Overview Modal, Photo Lightbox & Smooth Mobile Navigation
  */
 (function () {
   const data = window.__SITE_DATA__;
@@ -44,14 +44,12 @@
       } catch (_err) {}
     }
 
-    // Update language switch buttons
     $$("[data-set-lang]").forEach((btn) => {
       const isSelected = btn.getAttribute("data-set-lang") === currentLang;
       btn.classList.toggle("is-active", isSelected);
       btn.setAttribute("aria-pressed", String(isSelected));
     });
 
-    // Update input placeholders
     $$("[data-placeholder-kn][data-placeholder-en]").forEach((el) => {
       const nextPh = el.getAttribute(
         currentLang === "en" ? "data-placeholder-en" : "data-placeholder-kn"
@@ -59,7 +57,6 @@
       if (nextPh !== null) el.setAttribute("placeholder", nextPh);
     });
 
-    // Update document title
     if (window.__CURRENT_BOOK__) {
       const b = window.__CURRENT_BOOK__;
       document.title =
@@ -77,7 +74,6 @@
           : `${site.publisher.name_kn} — ${site.publisher.tagline_kn}`;
     }
 
-    // Re-render dynamic language-dependent surfaces
     applyFilters();
     if (currentModalBookId) {
       populateBookModal(currentModalBookId);
@@ -98,6 +94,33 @@
     });
 
     applyLanguage(currentLang, false);
+  }
+
+  // --- Reliable In-Page Anchor Scroll (accounts cleanly for sticky header) ---
+  function scrollToSectionById(id) {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const header = $(".site-header");
+    const headerH = header ? header.getBoundingClientRect().height : 0;
+    const top = target.getBoundingClientRect().top + window.scrollY - headerH - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function initAnchorNavigation() {
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest('a[href^="#"]');
+      if (!link) return;
+      const hash = link.getAttribute("href");
+      if (!hash || hash === "#" || hash.startsWith("#book=")) return;
+      const targetId = hash.slice(1);
+      if (!document.getElementById(targetId)) return;
+      e.preventDefault();
+      if (targetId === "top" || targetId === "welcome") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        scrollToSectionById(targetId);
+      }
+    });
   }
 
   // --- Active Nav Tab Highlighting on Scroll ---
@@ -122,7 +145,7 @@
         }
       },
       {
-        rootMargin: "-25% 0px -55% 0px",
+        rootMargin: "-22% 0px -58% 0px",
         threshold: [0, 0.1, 0.25],
       }
     );
@@ -190,6 +213,12 @@
     if (emptyEl) {
       emptyEl.hidden = visibleTotal > 0;
     }
+
+    // Highlight mobile medium toggle when a medium filter is active
+    const medToggle = $("#medium-toggle-btn");
+    if (medToggle) {
+      medToggle.classList.toggle("has-filter", activeMedium !== "all");
+    }
   }
 
   function selectCollectionFilter(collectionId) {
@@ -235,6 +264,16 @@
       });
     });
 
+    // Mobile medium filter drawer toggle
+    const mediumToggle = $("#medium-toggle-btn");
+    const mediumPills = $("#medium-pills");
+    if (mediumToggle && mediumPills) {
+      mediumToggle.addEventListener("click", () => {
+        const expanded = mediumPills.classList.toggle("is-open");
+        mediumToggle.setAttribute("aria-expanded", String(expanded));
+      });
+    }
+
     $("#catalog-search")?.addEventListener("input", (e) => {
       searchQuery = e.target.value;
       applyFilters();
@@ -253,11 +292,11 @@
       const searchInput = $("#catalog-search");
       if (searchInput) searchInput.value = "";
       selectCollectionFilter("makkale-rachisida");
-      document.getElementById("catalogue")?.scrollIntoView({ behavior: "smooth" });
+      scrollToSectionById("catalogue");
     });
   }
 
-  // --- Artwork Lightbox & Book Overview Modal ---
+  // --- Clean Book Overview Modal ---
   function populateBookModal(bookId) {
     const book = books.find((b) => b.id === bookId);
     if (!book) return;
@@ -270,13 +309,12 @@
     colEl.textContent = currentLang === "en" ? book.collection_en : book.collection_kn;
     colEl.style.setProperty("--tag-accent", book.collection_accent);
 
-    $("#modal-catalog-num").textContent = `#${book.catalog_number}`;
     $("#modal-title").textContent = currentLang === "en" ? book.title_en : book.title;
     $("#modal-author").textContent = currentLang === "en" ? book.author_en : book.author;
     $("#modal-description").innerHTML = book.description_html;
     $("#modal-summary-en").textContent = book.summary_en;
     $("#modal-art-style").textContent = currentLang === "en" ? book.art_style_en : book.art_style;
-    $("#modal-size").textContent = book.size;
+    $("#modal-size").textContent = currentLang === "en" ? book.size_en : book.size_kn;
     $("#modal-price").textContent = `${currency}${book.price}`;
 
     const waLink = $("#modal-whatsapp-inquiry");
@@ -290,13 +328,13 @@
     if (!modal || !book) return;
 
     currentModalBookId = book.id;
-    const stage = $("#modal-artwork-stage");
-    if (stage) stage.classList.remove("is-zoomed");
-
     populateBookModal(book.id);
 
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
+    const dialog = $(".modal-dialog", modal);
+    if (dialog) dialog.scrollTop = 0;
+
     updateBodyScrollLock();
     if (history.replaceState) {
       history.replaceState(null, "", `#book=${book.id}`);
@@ -378,7 +416,7 @@
     renderPhotoModal();
   }
 
-  function initModalsAndZoom() {
+  function initModals() {
     const modal = $("#book-modal");
     if (modal) {
       document.addEventListener("click", (e) => {
@@ -396,15 +434,8 @@
 
       $("#modal-prev")?.addEventListener("click", () => stepModalBook(-1));
       $("#modal-next")?.addEventListener("click", () => stepModalBook(1));
-
-      const toggleModalZoom = () => {
-        $("#modal-artwork-stage")?.classList.toggle("is-zoomed");
-      };
-      $("#modal-zoom-btn")?.addEventListener("click", toggleModalZoom);
-      $("#modal-artwork-stage")?.addEventListener("click", toggleModalZoom);
     }
 
-    // Photo gallery lightbox
     const photoModal = $("#photo-modal");
     if (photoModal) {
       document.addEventListener("click", (e) => {
@@ -423,20 +454,13 @@
       $("#photo-modal-next")?.addEventListener("click", () => stepPhotoModal(1));
     }
 
-    // Standalone book detail page zoom & WhatsApp inquiry link
-    const detailStage = $("#detail-artwork-stage");
-    if (detailStage && window.__CURRENT_BOOK__) {
-      const toggleDetailZoom = () => detailStage.classList.toggle("is-zoomed");
-      detailStage.addEventListener("click", toggleDetailZoom);
-      $("#detail-zoom-btn")?.addEventListener("click", toggleDetailZoom);
-
+    if (window.__CURRENT_BOOK__) {
       const waBtn = $("#detail-whatsapp-btn");
       if (waBtn) {
         waBtn.href = buildBookInquiryWhatsAppUrl(window.__CURRENT_BOOK__);
       }
     }
 
-    // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closePhotoModal();
@@ -452,7 +476,6 @@
       }
     });
 
-    // Deep link `#book=<id>` support
     if (window.location.hash.startsWith("#book=")) {
       const id = window.location.hash.slice("#book=".length);
       openBookModal(id);
@@ -461,7 +484,8 @@
 
   // --- Boot ---
   initLanguageSwitcher();
+  initAnchorNavigation();
   initScrollSpy();
   initFilters();
-  initModalsAndZoom();
+  initModals();
 })();

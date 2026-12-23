@@ -22,6 +22,25 @@ const TEMPLATES_DIR = path.join(SRC_DIR, "templates");
 const DIST_DIR = path.join(ROOT, "dist");
 
 /**
+ * Format print dimensions cleanly in pure Kannada and clean English.
+ */
+const SIZE_LABELS = {
+  '4"x3"': { kn: "4 × 3 ಇಂಚು", en: '4" × 3"' },
+  "demy 1/4": { kn: "ಡೆಮಿ 1/4", en: "Demy 1/4" },
+  A5: { kn: "ಎ5", en: "A5" },
+  "240mmx180mm": { kn: "240 × 180 ಮಿ.ಮೀ.", en: "240 × 180 mm" },
+  '8"x8"': { kn: "8 × 8 ಇಂಚು", en: '8" × 8"' },
+  A4: { kn: "ಎ4", en: "A4" },
+  '6"x6"': { kn: "6 × 6 ಇಂಚು", en: '6" × 6"' },
+};
+
+function formatBookSize(rawSize) {
+  const key = String(rawSize || "").trim();
+  if (SIZE_LABELS[key]) return SIZE_LABELS[key];
+  return { kn: key, en: key };
+}
+
+/**
  * Escape HTML special characters to prevent markup injection.
  */
 function escapeHtml(str) {
@@ -85,7 +104,6 @@ function parseMarkdownFile(rawContent, fileName) {
     const key = trimmed.slice(0, colonIndex).trim();
     let val = trimmed.slice(colonIndex + 1).trim();
 
-    // Strip inline comment outside quotes
     if (!val.startsWith('"') && !val.startsWith("'")) {
       const commentIdx = val.indexOf(" #");
       if (commentIdx !== -1) {
@@ -258,6 +276,7 @@ function loadCatalog() {
     const coverAbs = path.join(PUBLIC_DIR, coverRel);
     const dims = getJpegDimensions(coverAbs);
     const collection = collectionMap.get(data.collection) || site.collections[0];
+    const formattedSize = formatBookSize(data.size);
 
     return {
       id,
@@ -276,6 +295,8 @@ function loadCatalog() {
       art_style_en: String(data.art_style_en || ""),
       art_medium: String(data.art_medium || "watercolor"),
       size: String(data.size || ""),
+      size_kn: formattedSize.kn,
+      size_en: formattedSize.en,
       price: Number(data.price || 0),
       cover: coverRel,
       cover_width: dims.width,
@@ -294,9 +315,10 @@ function loadCatalog() {
 }
 
 /**
- * Render a single gallery book card HTML (strictly single-language display).
+ * Render a clean, calm gallery book tile (entire card opens the book overview).
  */
-function renderBookCard(book, currency) {
+function renderBookCard(book, currency, indexInCatalog) {
+  const loadingAttr = indexInCatalog < 6 ? "eager" : "lazy";
   return `
     <article
       class="book-card"
@@ -305,50 +327,38 @@ function renderBookCard(book, currency) {
       data-medium="${escapeHtml(book.art_medium)}"
       data-orientation="${escapeHtml(book.orientation)}"
     >
-      <a href="${escapeHtml(book.url)}" class="book-card__frame" data-open-book="${escapeHtml(book.id)}" aria-label="${escapeHtml(book.title)}">
-        <div class="book-card__matte">
-          <img
-            src="${escapeHtml(book.cover)}"
-            alt="${escapeHtml(book.title)}"
-            width="${book.cover_width}"
-            height="${book.cover_height}"
-            loading="lazy"
-            decoding="async"
-          />
+      <a
+        href="${escapeHtml(book.url)}"
+        class="book-card__link"
+        data-open-book="${escapeHtml(book.id)}"
+        aria-label="${escapeHtml(book.title)}"
+      >
+        <div class="book-card__frame">
+          <div class="book-card__matte">
+            <img
+              src="${escapeHtml(book.cover)}"
+              alt="${escapeHtml(book.title)}"
+              width="${book.cover_width}"
+              height="${book.cover_height}"
+              loading="${loadingAttr}"
+              decoding="async"
+            />
+          </div>
         </div>
-      </a>
-      <div class="book-card__body">
-        <div class="book-card__meta-top">
-          <span class="book-card__collection-tag" style="--tag-accent: ${escapeHtml(book.collection_accent)}">
-            ${bi(book.collection_kn, book.collection_en)}
-          </span>
-          <span class="book-card__size">${escapeHtml(book.size)}</span>
-        </div>
-        <h3 class="book-card__title">
-          <a href="${escapeHtml(book.url)}" data-open-book="${escapeHtml(book.id)}">
-            ${bi(book.title, book.title_en)}
-          </a>
-        </h3>
-        <p class="book-card__author">
-          ${bi(book.author, book.author_en)}
-        </p>
-        <div class="book-card__footer">
-          <div class="book-card__price-wrap">
+        <div class="book-card__body">
+          <h3 class="book-card__title">${bi(book.title, book.title_en)}</h3>
+          <p class="book-card__author">${bi(book.author, book.author_en)}</p>
+          <div class="book-card__meta-bottom">
             <span class="book-card__style">${bi(book.art_style, book.art_style_en)}</span>
             <span class="book-card__price">${escapeHtml(currency)}${book.price}</span>
           </div>
-          <div class="book-card__actions">
-            <button type="button" class="btn-ghost-sm" data-open-book="${escapeHtml(book.id)}">
-              ${bi("ಪುಸ್ತಕದ ವಿವರ ನೋಡಿ", "View Book Overview")}
-            </button>
-          </div>
         </div>
-      </div>
+      </a>
     </article>`;
 }
 
 /**
- * Render the Hero art-table mosaic featuring iconic covers from all 3 collections.
+ * Render the Hero art-table mosaic featuring iconic covers with explicit dimensions.
  */
 function renderHeroMosaic(books) {
   const preferredIds = [
@@ -365,8 +375,20 @@ function renderHeroMosaic(books) {
   return picks
     .map(
       (book, idx) => `
-      <button type="button" class="hero-mosaic__item hero-mosaic__item--${idx + 1}" data-open-book="${escapeHtml(book.id)}" aria-label="${escapeHtml(book.title)}">
-        <img src="${escapeHtml(book.cover)}" alt="${escapeHtml(book.title)}" loading="eager" />
+      <button
+        type="button"
+        class="hero-mosaic__item hero-mosaic__item--${idx + 1}"
+        data-open-book="${escapeHtml(book.id)}"
+        aria-label="${escapeHtml(book.title)}"
+      >
+        <img
+          src="${escapeHtml(book.cover)}"
+          alt="${escapeHtml(book.title)}"
+          width="${book.cover_width}"
+          height="${book.cover_height}"
+          loading="eager"
+          decoding="async"
+        />
         <span class="hero-mosaic__caption">${bi(book.title, book.title_en)}</span>
       </button>`
     )
@@ -374,7 +396,7 @@ function renderHeroMosaic(books) {
 }
 
 /**
- * Render Tab 1: Founders section HTML.
+ * Render Founders section HTML (placed right before Contact).
  */
 function renderFoundersSection(site, books) {
   const founders = site.founders;
@@ -453,25 +475,27 @@ function renderFoundersSection(site, books) {
 }
 
 /**
- * Render all three collection sections with their book grids.
+ * Render all three collection sections with their clean book grids.
  */
 function renderCatalogSections(site, books) {
   const currency = site.currency || "₹";
+  let runningIndex = 0;
+
   return site.collections
     .map((col) => {
       const colBooks = books.filter((b) => b.collection === col.id);
-      const cardsHtml = colBooks.map((b) => renderBookCard(b, currency)).join("\n");
+      const cardsHtml = colBooks
+        .map((b) => renderBookCard(b, currency, runningIndex++))
+        .join("\n");
 
       return `
       <section class="collection-section" id="collection-${escapeHtml(col.id)}" data-collection-section="${escapeHtml(col.id)}">
         <header class="collection-header" style="--section-accent: ${escapeHtml(col.accent)}">
-          <div class="collection-header__text">
-            <span class="collection-header__count">
-              ${bi(`${colBooks.length} ಪುಸ್ತಕಗಳು`, `${colBooks.length} Books`)}
-            </span>
-            <h2 class="collection-header__title">${bi(col.name_kn, col.name_en)}</h2>
-            <p class="collection-header__desc">${bi(col.description_kn, col.description_en)}</p>
-          </div>
+          <span class="collection-header__count">
+            ${bi(`${colBooks.length} ಪುಸ್ತಕಗಳು`, `${colBooks.length} Books`)}
+          </span>
+          <h2 class="collection-header__title">${bi(col.name_kn, col.name_en)}</h2>
+          <p class="collection-header__desc">${bi(col.description_kn, col.description_en)}</p>
         </header>
         <div class="books-grid">
           ${cardsHtml}
@@ -516,7 +540,7 @@ function renderPhotoGallery(photos, galleryKey) {
 }
 
 /**
- * Render Tab 3: Workshops & Collaborations section HTML.
+ * Render Workshops & Collaborations section HTML with crisp reading panels.
  */
 function renderWorkshopsSection(site) {
   const ws = site.workshops;
@@ -546,8 +570,13 @@ function renderWorkshopsSection(site) {
 
       <!-- Part 1: Children's Workshops -->
       <div class="workshop-block">
-        <div class="editorial-prose">
-          ${renderBiParagraphs(ws.overview_paragraphs_kn, ws.overview_paragraphs_en)}
+        <div class="reading-panel">
+          <h3 class="reading-panel__title">
+            ${bi("ಮಕ್ಕಳ ಕಥೆ ಮತ್ತು ಚಿತ್ರಪುಸ್ತಕ ಕಾರ್ಯಾಗಾರಗಳು", "Children's Story & Picture-Book Workshops")}
+          </h3>
+          <div class="editorial-prose">
+            ${renderBiParagraphs(ws.overview_paragraphs_kn, ws.overview_paragraphs_en)}
+          </div>
         </div>
 
         <div class="gallery-block">
@@ -567,6 +596,11 @@ function renderWorkshopsSection(site) {
           <h3 class="collaboration-feature__title">
             ${bi(ws.koppal_title_kn, ws.koppal_title_en)}
           </h3>
+          <div class="collaboration-highlights">
+            <span class="highlight-chip">${bi("8 ತಿಂಗಳ ಅವಧಿ", "8 Months")}</span>
+            <span class="highlight-chip">${bi("40 ದಿನಗಳ ಕಾರ್ಯಾಗಾರ", "40 Workshop Days")}</span>
+            <span class="highlight-chip">${bi("14 ಮಕ್ಕಳ ಚಿತ್ರಪುಸ್ತಕಗಳು", "14 Children's Books")}</span>
+          </div>
         </div>
 
         <div class="editorial-prose">
@@ -575,7 +609,7 @@ function renderWorkshopsSection(site) {
 
         <div class="collaboration-feature__cta">
           <button type="button" class="btn-primary" id="jump-children-books">
-            ${bi("ಮಕ್ಕಳೇ ರಚಿಸಿದ ಪುಸ್ತಕಗಳ ಕ್ಯಾಟಲಾಗ್ ವೀಕ್ಷಿಸಿ →", "Browse Books Created by Children →")}
+            ${bi("ಮಕ್ಕಳೇ ರಚಿಸಿದ ಪುಸ್ತಕಗಳನ್ನು ನೋಡಿ →", "Explore Books Created by Children →")}
           </button>
           <a href="#contact" class="btn-outline">
             ${bi("ಕಾರ್ಯಾಗಾರಕ್ಕಾಗಿ ಸಂಪರ್ಕಿಸಿ", "Inquire About a Workshop")}
@@ -618,7 +652,14 @@ function renderBookDetailPage(bookTemplate, site, book, allBooks) {
       (rb) => `
       <a class="related-card" href="../../${escapeHtml(rb.url)}">
         <div class="related-card__matte">
-          <img src="../../${escapeHtml(rb.cover)}" alt="${escapeHtml(rb.title)}" loading="lazy" />
+          <img
+            src="../../${escapeHtml(rb.cover)}"
+            alt="${escapeHtml(rb.title)}"
+            width="${rb.cover_width}"
+            height="${rb.cover_height}"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
         <div class="related-card__info">
           <h4>${bi(rb.title, rb.title_en)}</h4>
@@ -641,7 +682,8 @@ function renderBookDetailPage(bookTemplate, site, book, allBooks) {
     BOOK_COLLECTION_ACCENT: escapeHtml(book.collection_accent),
     BOOK_ART_STYLE: escapeHtml(book.art_style),
     BOOK_ART_STYLE_EN: escapeHtml(book.art_style_en),
-    BOOK_SIZE: escapeHtml(book.size),
+    BOOK_SIZE_KN: escapeHtml(book.size_kn),
+    BOOK_SIZE_EN: escapeHtml(book.size_en),
     BOOK_PRICE: `${escapeHtml(currency)}${book.price}`,
     BOOK_COVER: `../../${escapeHtml(book.cover)}`,
     BOOK_COVER_WIDTH: book.cover_width,
@@ -669,22 +711,18 @@ function build() {
   fs.rmSync(DIST_DIR, { recursive: true, force: true });
   fs.mkdirSync(DIST_DIR, { recursive: true });
 
-  // Copy static assets, CSS, and JS
   copyDir(PUBLIC_DIR, DIST_DIR);
   copyDir(path.join(SRC_DIR, "styles"), path.join(DIST_DIR, "styles"));
   copyDir(path.join(SRC_DIR, "scripts"), path.join(DIST_DIR, "scripts"));
 
-  // Prevent GitHub Pages Jekyll interference
   fs.writeFileSync(path.join(DIST_DIR, ".nojekyll"), "");
 
-  // Write JSON catalog
   fs.writeFileSync(
     path.join(DIST_DIR, "books.json"),
     JSON.stringify({ site, totalBooks: books.length, books }, null, 2),
     "utf8"
   );
 
-  // Build photo galleries index for client lightbox
   const photoGalleries = {
     founders: [
       {
@@ -697,7 +735,6 @@ function build() {
     koppal: site.workshops.koppal_photos || [],
   };
 
-  // Build index.html
   const indexTemplate = fs.readFileSync(path.join(TEMPLATES_DIR, "index.html"), "utf8");
   const collectionCounts = Object.fromEntries(
     site.collections.map((c) => [c.id, books.filter((b) => b.collection === c.id).length])
@@ -768,7 +805,6 @@ function build() {
 
   fs.writeFileSync(path.join(DIST_DIR, "index.html"), indexHtml, "utf8");
 
-  // Build individual book detail pages
   const bookTemplate = fs.readFileSync(path.join(TEMPLATES_DIR, "book.html"), "utf8");
   for (const book of books) {
     const bookOutDir = path.join(DIST_DIR, "books", book.id);
